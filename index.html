@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&B Ingeniería - Catálogo Industrial y Cotizaciones</title>
+  
+  <!-- Font and Icon Assets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="logo_lb.png" alt="L&B Logo">
+        <span class="logo-text">L&B INGENIERÍA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo de Materiales</a></li>
+        <li><a href="#cotizador">Cotizador en Línea</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="quote-btn-nav" onclick="location.href='#cotizador'">
+          <i class="fas fa-calculator"></i>
+          Cotización
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Industrial Premium Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Materiales de Fuerza y<span>Precisión Estructural</span></h1>
+        <p>Líderes en suministro de agregados, acero estructural e insumos para construcción pesada y residencial con certificación de resistencia y entrega directa en obra.</p>
+        <div class="hero-buttons">
+          <a href="#catalogo" class="btn btn-primary">
+            Explorar Catálogo
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#cotizador" class="btn btn-secondary">
+            Ir al Cotizador
+            <i class="fas fa-calculator"></i>
+          </a>
+        </div>
+      </div>
+      <!-- Stats Glass Card Panel -->
+      <div class="hero-glass-card glass">
+        <h3>Cotización del Día</h3>
+        <div class="stat-item">
+          <span class="stat-label">Concreto F'c 250</span>
+          <span class="stat-value">$1,850 m³</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Varilla 3/8"</span>
+          <span class="stat-value">$165 pza</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Ladrillo Recocido</span>
+          <span class="stat-value">$7.5 millar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">IVA Incluido (16%)</span>
+          <span class="stat-value">Sí</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Material Catalog Grid Section -->
+  <section class="catalog-section" id="catalogo">
+    <div class="section-header">
+      <h2>Catálogo de Suministros</h2>
+      <p>Selecciona los insumos para tu obra civil. Agrega a tu cotización para calcular costos de volumen e impuestos en tiempo real.</p>
+    </div>
+    
+    <!-- Interactive Category Filter -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">Todos los Productos</button>
+      <button class="filter-btn" data-filter="agregados">Agregados</button>
+      <button class="filter-btn" data-filter="estructura">Estructura</button>
+      <button class="filter-btn" data-filter="acabados">Acabados</button>
+    </div>
+
+    <!-- Product Cards Grid Container -->
+    <div class="products-grid" id="products-grid">
+      <!-- Injected Dynamically by app.js -->
+    </div>
+  </section>
+
+  <!-- Interactive Real-time Quoter Board -->
+  <section class="quoter-section" id="cotizador">
+    <div class="section-header">
+      <h2>Presupuesto de Materiales</h2>
+      <p>Verifica los elementos de tu lista, ajusta las cantidades según el rendimiento por metro cuadrado de tu proyecto y simula el pago de enganche.</p>
+    </div>
+
+    <div class="quoter-container">
+      <!-- Items detail listing panel -->
+      <div class="quote-items-panel glass" id="quote-items-panel">
+        <!-- Injected Dynamically by app.js -->
+      </div>
+
+      <!-- Live summary summary card panel -->
+      <div class="quote-summary-panel glass">
+        <h4 class="summary-title">Resumen de Insumos</h4>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>IVA Estructural (16%)</span>
+          <span id="summary-iva">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío a Obra</span>
+          <span style="color: var(--primary); font-weight: 600;">GRATUITO</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Estimado</span>
+          <span id="summary-total">$0.00</span>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn btn-primary" onclick="triggerCheckout()" style="width: 100%; justify-content: center;">
+            <i class="fas fa-credit-card"></i>
+            Proceder al Pago
+          </button>
+          <button class="btn btn-secondary" onclick="window.print()" style="width: 100%; justify-content: center;">
+            <i class="fas fa-file-pdf"></i>
+            Descargar PDF de Ficha
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Company details section -->
+  <section class="contact-section" id="contacto">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Oficinas y Logística</h3>
+        <p>Visita nuestro patio de distribución principal o comunícate directamente con nuestro departamento de ingeniería de costos para proyectos a gran escala corporativos.</p>
+        
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info-text">
+            <h5>Ubicación de Patio</h5>
+            <p>Parque Industrial Siglo XXI, Lote 12, Ciudad de México, MX</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="info-text">
+            <h5>Línea Directa</h5>
+            <p>+52 (55) 4893 2810 (Atención al Cliente e Ingeniería)</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div class="info-text">
+            <h5>Correo Electrónico</h5>
+            <p>ventas@lb-ingenieria.com.mx</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fast contact Form -->
+      <div class="glass" style="padding: 2.5rem; border-radius: var(--radius-lg);">
+        <h4 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);">Solicitar Asesoría de Obra</h4>
+        <form onsubmit="event.preventDefault(); alert('¡Solicitud enviada! Nos comunicaremos en menos de 2 horas.'); this.reset();">
+          <div class="form-group">
+            <label for="c-name">Nombre Completo</label>
+            <input type="text" id="c-name" class="form-control" required placeholder="Ing. Carlos Mendoza">
+          </div>
+          <div class="form-group">
+            <label for="c-email">Correo Electrónico</label>
+            <input type="email" id="c-email" class="form-control" required placeholder="carlos@empresa.com">
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Especificaciones de la Obra (M² o Ubicación)</label>
+            <textarea id="c-msg" class="form-control" rows="4" placeholder="Necesitamos colado de losa en Ecatepec el próximo viernes..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+            Enviar Mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout & Payment Simulation Dialog Modal -->
+  <dialog id="checkout-modal">
+    <div class="modal-content glass">
+      <button class="close-modal">&times;</button>
+      
+      <div class="modal-header">
+        <h3>Procesamiento Seguro</h3>
+        <p>Total a pagar: <strong id="modal-total-amt" style="color: var(--primary);">$0.00</strong></p>
+      </div>
+
+      <!-- Payment Method Switcher -->
+      <div class="payment-methods">
+        <div class="payment-method-card active" data-method="card">
+          <i class="fas fa-credit-card"></i>
+          <span>Tarjeta Bancaria</span>
+        </div>
+        <div class="payment-method-card" data-method="transfer">
+          <i class="fas fa-university"></i>
+          <span>Transferencia SPEI</span>
+        </div>
+      </div>
+
+      <form id="payment-form">
+        <!-- Interactive Card Fields -->
+        <div id="card-details-fields">
+          <!-- Real-time Credit Card visualization preview -->
+          <div class="credit-card-preview">
+            <div class="card-logo">L&B BANCA</div>
+            <div class="card-num">•••• •••• •••• ••••</div>
+            <div class="card-footer">
+              <div>
+                <div style="font-size: 0.6rem;">TITULAR</div>
+                <div class="card-holder">NOMBRE COMPLETO</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.6rem;">EXP</div>
+                <div class="card-exp">MM/AA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="card-name">Nombre en la Tarjeta</label>
+            <input type="text" id="card-name" class="form-control" placeholder="TITULAR DE LA CUENTA">
+          </div>
+          
+          <div class="form-group">
+            <label for="card-number">Número de Tarjeta</label>
+            <input type="text" id="card-number" class="form-control" maxlength="19" placeholder="4152 0000 0000 0000">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="card-expiry">Vencimiento</label>
+              <input type="text" id="card-expiry" class="form-control" maxlength="5" placeholder="MM/AA">
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">Código CVV</label>
+              <input type="password" id="card-cvv" class="form-control" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank Transfer Details Fields -->
+        <div id="bank-transfer-fields" style="display: none; padding: 1rem 0;">
+          <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md); font-size: 0.9rem; line-height: 1.8;">
+            <p><strong>Banco Destinatario:</strong> Banorte</p>
+            <p><strong>CLABE Interbancaria:</strong> 072 180 0053 8271 9382</p>
+            <p><strong>Beneficiario:</strong> L&B Ingeniería S.A. de C.V.</p>
+            <p><strong>Referencia:</strong> COT-<span id="badge-count">0</span>-OBRA</p>
+            <p style="color: var(--primary); margin-top: 1rem; font-size: 0.8rem;">* Favor de enviar el comprobante de transferencia SPEI al correo de ventas.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 1rem;">
+          Confirmar y Registrar Pedido
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Copyright Footer -->
+  <footer>
+    <p>&copy; 2026 L&B Ingeniería S.A. de C.V. Todos los derechos reservados. Ciudad de México, México.</p>
+    <p style="font-size: 0.75rem; color: var(--text-muted);">Esta página es una propuesta de diseño e interactividad técnica preliminar para revisión.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
