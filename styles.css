@@ -33,13 +33,16 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-dark);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--primary);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-hover);
 }
@@ -86,8 +89,8 @@ header.scrolled {
 }
 
 .logo img {
-  height: 48px;
-  width: 48px;
+  height: 50px;
+  width: 50px;
   object-fit: cover;
   border-radius: 50%;
   border: 1.5px solid var(--primary);
@@ -117,7 +120,8 @@ header.scrolled {
   position: relative;
 }
 
-.nav-links a:hover, .nav-links a.active {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--primary);
 }
 
@@ -132,7 +136,8 @@ header.scrolled {
   transition: var(--transition);
 }
 
-.nav-links a:hover::after, .nav-links a.active::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   width: 100%;
 }
 
@@ -182,9 +187,17 @@ header.scrolled {
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.15); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* Hero Section */
@@ -341,7 +354,8 @@ header.scrolled {
   transition: var(--transition);
 }
 
-.filter-btn.active, .filter-btn:hover {
+.filter-btn.active,
+.filter-btn:hover {
   background: var(--primary);
   color: var(--bg-dark);
   border-color: var(--primary);
@@ -708,7 +722,8 @@ dialog::backdrop {
   transition: var(--transition);
 }
 
-.payment-method-card.active, .payment-method-card:hover {
+.payment-method-card.active,
+.payment-method-card:hover {
   border-color: var(--primary);
   background: rgba(205, 162, 82, 0.05);
 }
@@ -840,13 +855,16 @@ footer p {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+
   .quoter-container {
     grid-template-columns: 1fr;
   }
+
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+
   .nav-links {
     display: none;
   }
