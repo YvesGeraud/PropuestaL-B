@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L&B Ingeniería - Catálogo Industrial y Cotizaciones</title>
-  
+
   <!-- Font and Icon Assets -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <!-- Premium Navigation Header -->
@@ -43,7 +46,8 @@
     <div class="hero-content">
       <div class="hero-text">
         <h1>Materiales de Fuerza y<span>Precisión Estructural</span></h1>
-        <p>Líderes en suministro de agregados, acero estructural e insumos para construcción pesada y residencial con certificación de resistencia y entrega directa en obra.</p>
+        <p>Líderes en suministro de agregados, acero estructural e insumos para construcción pesada y residencial con
+          certificación de resistencia y entrega directa en obra.</p>
         <div class="hero-buttons">
           <a href="#catalogo" class="btn btn-primary">
             Explorar Catálogo
@@ -82,9 +86,11 @@
   <section class="catalog-section" id="catalogo">
     <div class="section-header">
       <h2>Catálogo de Suministros</h2>
-      <p>Selecciona los insumos para tu obra civil. Agrega a tu cotización para calcular costos de volumen e impuestos en tiempo real.</p>
+      <p>Selecciona los insumos para tu obra civil. Agrega a tu cotización para calcular costos de volumen e impuestos
+        en tiempo real. De clic en el + de cada producto o suministro para agregar y generar cotización, calcular costos
+        de volúmen e impuestos en tiempo real.</p>
     </div>
-    
+
     <!-- Interactive Category Filter -->
     <div class="filter-container">
       <button class="filter-btn active" data-filter="all">Todos los Productos</button>
@@ -103,7 +109,8 @@
   <section class="quoter-section" id="cotizador">
     <div class="section-header">
       <h2>Presupuesto de Materiales</h2>
-      <p>Verifica los elementos de tu lista, ajusta las cantidades según el rendimiento por metro cuadrado de tu proyecto y simula el pago de enganche.</p>
+      <p>Verifica los elementos de tu lista, ajusta las cantidades según el rendimiento por metro cuadrado de tu
+        proyecto y simula el pago de enganche.</p>
     </div>
 
     <div class="quoter-container">
@@ -151,8 +158,9 @@
     <div class="contact-grid">
       <div class="contact-info">
         <h3>Oficinas y Logística</h3>
-        <p>Visita nuestro patio de distribución principal o comunícate directamente con nuestro departamento de ingeniería de costos para proyectos a gran escala corporativos.</p>
-        
+        <p>Visita nuestro patio de distribución principal o comunícate directamente con nuestro departamento de
+          ingeniería de costos para proyectos a gran escala corporativos.</p>
+
         <div class="info-item">
           <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
           <div class="info-text">
@@ -181,7 +189,8 @@
       <!-- Fast contact Form -->
       <div class="glass" style="padding: 2.5rem; border-radius: var(--radius-lg);">
         <h4 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);">Solicitar Asesoría de Obra</h4>
-        <form onsubmit="event.preventDefault(); alert('¡Solicitud enviada! Nos comunicaremos en menos de 2 horas.'); this.reset();">
+        <form
+          onsubmit="event.preventDefault(); alert('¡Solicitud enviada! Nos comunicaremos en menos de 2 horas.'); this.reset();">
           <div class="form-group">
             <label for="c-name">Nombre Completo</label>
             <input type="text" id="c-name" class="form-control" required placeholder="Ing. Carlos Mendoza">
@@ -192,7 +201,8 @@
           </div>
           <div class="form-group">
             <label for="c-msg">Especificaciones de la Obra (M² o Ubicación)</label>
-            <textarea id="c-msg" class="form-control" rows="4" placeholder="Necesitamos colado de losa en Ecatepec el próximo viernes..."></textarea>
+            <textarea id="c-msg" class="form-control" rows="4"
+              placeholder="Necesitamos colado de losa en Ecatepec el próximo viernes..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
             Enviar Mensaje
@@ -206,7 +216,7 @@
   <dialog id="checkout-modal">
     <div class="modal-content glass">
       <button class="close-modal">&times;</button>
-      
+
       <div class="modal-header">
         <h3>Procesamiento Seguro</h3>
         <p>Total a pagar: <strong id="modal-total-amt" style="color: var(--primary);">$0.00</strong></p>
@@ -247,7 +257,7 @@
             <label for="card-name">Nombre en la Tarjeta</label>
             <input type="text" id="card-name" class="form-control" placeholder="TITULAR DE LA CUENTA">
           </div>
-          
+
           <div class="form-group">
             <label for="card-number">Número de Tarjeta</label>
             <input type="text" id="card-number" class="form-control" maxlength="19" placeholder="4152 0000 0000 0000">
@@ -267,16 +277,19 @@
 
         <!-- Bank Transfer Details Fields -->
         <div id="bank-transfer-fields" style="display: none; padding: 1rem 0;">
-          <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-md); font-size: 0.9rem; line-height: 1.8;">
+          <div class="glass"
+            style="padding: 1.5rem; border-radius: var(--radius-md); font-size: 0.9rem; line-height: 1.8;">
             <p><strong>Banco Destinatario:</strong> Banorte</p>
             <p><strong>CLABE Interbancaria:</strong> 072 180 0053 8271 9382</p>
             <p><strong>Beneficiario:</strong> L&B Ingeniería S.A. de C.V.</p>
             <p><strong>Referencia:</strong> COT-<span id="badge-count">0</span>-OBRA</p>
-            <p style="color: var(--primary); margin-top: 1rem; font-size: 0.8rem;">* Favor de enviar el comprobante de transferencia SPEI al correo de ventas.</p>
+            <p style="color: var(--primary); margin-top: 1rem; font-size: 0.8rem;">* Favor de enviar el comprobante de
+              transferencia SPEI al correo de ventas.</p>
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 1rem;">
+        <button type="submit" class="btn btn-primary"
+          style="width: 100%; justify-content: center; margin-top: 1rem; padding: 1rem;">
           Confirmar y Registrar Pedido
         </button>
       </form>
@@ -286,9 +299,11 @@
   <!-- Copyright Footer -->
   <footer>
     <p>&copy; 2026 L&B Ingeniería S.A. de C.V. Todos los derechos reservados. Ciudad de México, México.</p>
-    <p style="font-size: 0.75rem; color: var(--text-muted);">Esta página es una propuesta de diseño e interactividad técnica preliminar para revisión.</p>
+    <p style="font-size: 0.75rem; color: var(--text-muted);">Esta página es una propuesta de diseño e interactividad
+      técnica preliminar para revisión.</p>
   </footer>
 
   <script src="app.js"></script>
 </body>
+
 </html>
