@@ -48,98 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFilters();
   setupScrollEffects();
   updateCartUI();
-
-  // Dialog / Modal Elements
-  const checkoutModal = document.getElementById('checkout-modal');
-  const closeBtn = document.querySelector('.close-modal');
-  const paymentForm = document.getElementById('payment-form');
-
-  closeBtn.addEventListener('click', () => checkoutModal.close());
-
-  // Input listeners for real-time Card Preview
-  const cardNumberInput = document.getElementById('card-number');
-  const cardHolderInput = document.getElementById('card-name');
-  const cardExpiryInput = document.getElementById('card-expiry');
-
-  cardNumberInput.addEventListener('input', (e) => {
-    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-    let matches = value.match(/\d{4,16}/g);
-    let match = (matches && matches[0]) || '';
-    let parts = [];
-
-    for (let i = 0, len = match.length; i < len; i += 4) {
-      parts.push(match.substring(i, i + 4));
-    }
-
-    if (parts.length > 0) {
-      e.target.value = parts.join(' ');
-    } else {
-      e.target.value = value;
-    }
-    
-    document.querySelector('.card-num').textContent = e.target.value || '•••• •••• •••• ••••';
-  });
-
-  cardHolderInput.addEventListener('input', (e) => {
-    document.querySelector('.card-holder').textContent = e.target.value || 'NOMBRE COMPLETO';
-  });
-
-  cardExpiryInput.addEventListener('input', (e) => {
-    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-    if (value.length >= 2) {
-      e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
-    } else {
-      e.target.value = value;
-    }
-    document.querySelector('.card-exp').textContent = e.target.value || 'MM/AA';
-  });
-
-  // Handle Payment Method Selection
-  const methodCards = document.querySelectorAll('.payment-method-card');
-  methodCards.forEach(card => {
-    card.addEventListener('click', () => {
-      methodCards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      const method = card.dataset.method;
-      
-      const cardDetails = document.getElementById('card-details-fields');
-      const bankDetails = document.getElementById('bank-transfer-fields');
-
-      if (method === 'card') {
-        cardDetails.style.display = 'block';
-        bankDetails.style.display = 'none';
-      } else {
-        cardDetails.style.display = 'none';
-        bankDetails.style.display = 'block';
-      }
-    });
-  });
-
-  // Handle Order/Quote Submission
-  paymentForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Simple visual validation & success feedback
-    const btn = paymentForm.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Procesando Transacción...';
-    btn.disabled = true;
-
-    setTimeout(() => {
-      alert('¡Cotización y Pago Recibidos con Éxito!\nUn asesor de L&B Ingeniería se pondrá en contacto contigo para coordinar la entrega.');
-      cart = [];
-      updateCartUI();
-      checkoutModal.close();
-      btn.innerHTML = originalText;
-      btn.disabled = false;
-      paymentForm.reset();
-      
-      // Reset card preview
-      document.querySelector('.card-num').textContent = '•••• •••• •••• ••••';
-      document.querySelector('.card-holder').textContent = 'NOMBRE COMPLETO';
-      document.querySelector('.card-exp').textContent = 'MM/AA';
-    }, 2000);
-  });
 });
 
 // Render Catalog Products
@@ -227,7 +135,6 @@ function addToCart(productId) {
 function updateCartUI() {
   const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
   document.getElementById('cart-count').textContent = totalItems;
-  document.getElementById('badge-count').textContent = totalItems;
 
   const quotePanel = document.getElementById('quote-items-panel');
   
@@ -309,16 +216,39 @@ function updateSummary(subtotal) {
   document.getElementById('summary-subtotal').textContent = `$${subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
   document.getElementById('summary-iva').textContent = `$${tax.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
   document.getElementById('summary-total').textContent = `$${total.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-  
-  // Update checkout modal totals as well
-  document.getElementById('modal-total-amt').textContent = `$${total.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
 }
 
-// Checkout Modal Trigger
-function triggerCheckout() {
+// Send quote request by email
+function sendQuoteRequest() {
   if (cart.length === 0) {
     alert('Por favor agrega al menos un producto a la cotización.');
     return;
   }
-  document.getElementById('checkout-modal').showModal();
+
+  let subtotal = 0;
+  const lines = cart.map(item => {
+    const itemPrice = item.id === 'prod-ladrillo' ? item.priceVal : item.price;
+    const itemTotal = itemPrice * item.qty;
+    subtotal += itemTotal;
+    return `- ${item.name}: ${item.qty} ${item.unit} ($${itemTotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })})`;
+  });
+  const tax = subtotal * 0.16;
+  const fmt = n => `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+
+  const body = [
+    'Hola, me gustaría solicitar una cotización formal de los siguientes materiales:',
+    '',
+    ...lines,
+    '',
+    `Subtotal: ${fmt(subtotal)}`,
+    `IVA (16%): ${fmt(tax)}`,
+    `Total estimado: ${fmt(subtotal + tax)}`,
+    '',
+    'Nombre:',
+    'Teléfono:',
+    'Ubicación de la obra:'
+  ].join('\n');
+
+  const subject = 'Solicitud de cotización - Froject Constructora';
+  window.location.href = `mailto:frojectconstruccion@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

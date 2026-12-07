@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L&B Ingeniería - Catálogo Industrial y Cotizaciones</title>
+  <title>Froject Constructora - Catálogo de Materiales y Cotizaciones</title>
 
   <!-- Font and Icon Assets -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
   <header>
     <div class="nav-container">
       <a href="#" class="logo">
-        <img src="logo_lb.png" alt="L&B Logo">
-        <span class="logo-text">L&B INGENIERÍA</span>
+        <img src="logo_lb.png" alt="Froject Constructora Logo">
+        <span class="logo-text">FROJECT CONSTRUCTORA</span>
       </a>
       <ul class="nav-links">
         <li><a href="#" class="active">Inicio</a></li>
@@ -109,7 +109,7 @@
     <div class="section-header">
       <h2>Presupuesto de Materiales</h2>
       <p>Verifica los elementos de tu lista, ajusta las cantidades según el rendimiento por metro cuadrado de tu
-        proyecto y simula el pago de enganche.</p>
+        proyecto y envíanos tu solicitud para recibir una cotización formal.</p>
     </div>
 
     <div class="quoter-container">
@@ -139,9 +139,9 @@
         </div>
 
         <div class="summary-actions">
-          <button class="btn btn-primary" onclick="triggerCheckout()" style="width: 100%; justify-content: center;">
-            <i class="fas fa-credit-card"></i>
-            Proceder al Pago
+          <button class="btn btn-primary" onclick="sendQuoteRequest()" style="width: 100%; justify-content: center;">
+            <i class="fas fa-envelope"></i>
+            Solicitar Cotización
           </button>
           <button class="btn btn-secondary" onclick="window.print()" style="width: 100%; justify-content: center;">
             <i class="fas fa-file-pdf"></i>
@@ -161,18 +161,26 @@
           ingeniería de costos para proyectos a gran escala corporativos.</p>
 
         <div class="info-item">
+          <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+          <div class="info-text">
+            <h5>Froject Constructora</h5>
+            <p>Ing. Froylan Lozada García<br>Gerente de Operaciones</p>
+          </div>
+        </div>
+
+        <div class="info-item">
           <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
           <div class="info-text">
-            <h5>Ubicación de Patio</h5>
-            <p>Parque Industrial Siglo XXI, Lote 12, Ciudad de México, MX</p>
+            <h5>Dirección</h5>
+            <p>Priv. Esmeralda 56, Col. San Miguel Contla, Santa Cruz, Tlaxcala, CP. 90640</p>
           </div>
         </div>
 
         <div class="info-item">
           <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
           <div class="info-text">
-            <h5>Línea Directa</h5>
-            <p>+52 (55) 4893 2810 (Atención al Cliente e Ingeniería)</p>
+            <h5>Celular</h5>
+            <p><a href="tel:+527751826461" style="color: inherit; text-decoration: none;">775 182 6461</a></p>
           </div>
         </div>
 
@@ -180,7 +188,7 @@
           <div class="info-icon"><i class="fas fa-envelope"></i></div>
           <div class="info-text">
             <h5>Correo Electrónico</h5>
-            <p>ventas@lb-ingenieria.com.mx</p>
+            <p><a href="mailto:frojectconstruccion@gmail.com" style="color: inherit; text-decoration: none;">frojectconstruccion@gmail.com</a></p>
           </div>
         </div>
       </div>
@@ -280,10 +288,10 @@
             style="padding: 1.5rem; border-radius: var(--radius-md); font-size: 0.9rem; line-height: 1.8;">
             <p><strong>Banco Destinatario:</strong> Banorte</p>
             <p><strong>CLABE Interbancaria:</strong> 072 180 0053 8271 9382</p>
-            <p><strong>Beneficiario:</strong> L&B Ingeniería S.A. de C.V.</p>
+            <p><strong>Beneficiario:</strong> Froject Constructora</p>
             <p><strong>Referencia:</strong> COT-<span id="badge-count">0</span>-OBRA</p>
             <p style="color: var(--primary); margin-top: 1rem; font-size: 0.8rem;">* Favor de enviar el comprobante de
-              transferencia SPEI al correo de ventas.</p>
+              transferencia SPEI a frojectconstruccion@gmail.com</p>
           </div>
         </div>
 
@@ -297,7 +305,7 @@
 
   <!-- Copyright Footer -->
   <footer>
-    <p>&copy; 2026 L&B Ingeniería S.A. de C.V. Todos los derechos reservados. Ciudad de México, México.</p>
+    <p>&copy; 2026 Froject Constructora. Todos los derechos reservados. Santa Cruz, Tlaxcala, México.</p>
     <p style="font-size: 0.75rem; color: var(--text-muted);">Esta página es una propuesta de diseño e interactividad
       técnica preliminar para revisión.</p>
   </footer>
