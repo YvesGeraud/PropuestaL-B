@@ -273,3 +273,126 @@ function sendQuoteRequest() {
   const subject = 'Solicitud de cotización - Froject Constructora';
   window.location.href = `mailto:frojectconstruccion@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+
+// ===== PDF Quote with client data =====
+function openPdfForm() {
+  if (cart.length === 0) {
+    alert('Por favor agrega al menos un producto a la cotización.');
+    return;
+  }
+  document.getElementById('pdf-modal').showModal();
+}
+
+function closePdfForm() {
+  document.getElementById('pdf-modal').close();
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function buildPrintQuote(client) {
+  const fmt = n => `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const folio = `COT-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const dateStr = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' });
+
+  let subtotal = 0;
+  const rows = cart.map(item => {
+    const unitPrice = item.id === 'prod-ladrillo' ? item.priceVal : item.price;
+    const total = unitPrice * item.qty;
+    subtotal += total;
+    return `
+      <tr>
+        <td>${escapeHTML(item.name)}</td>
+        <td class="num">${item.qty}</td>
+        <td>${escapeHTML(item.unit)}</td>
+        <td class="num">${fmt(unitPrice)}</td>
+        <td class="num">${fmt(total)}</td>
+      </tr>`;
+  }).join('');
+  const tax = subtotal * 0.16;
+
+  document.getElementById('print-quote').innerHTML = `
+    <div class="pq-header">
+      <div class="pq-company">
+        <h1>Froject Constructora</h1>
+        <p>Ing. Froylan Lozada García · Gerente de Operaciones</p>
+        <p>Priv. Esmeralda 56, Col. San Miguel Contla, Santa Cruz, Tlaxcala, CP. 90640</p>
+        <p>Cel. 775 182 6461 · frojectconstruccion@gmail.com</p>
+      </div>
+      <div class="pq-meta">
+        <h2>COTIZACIÓN</h2>
+        <p><strong>Folio:</strong> ${folio}</p>
+        <p><strong>Fecha:</strong> ${dateStr}</p>
+      </div>
+    </div>
+
+    <div class="pq-section-title">Datos del Cliente</div>
+    <div class="pq-client">
+      <p class="pq-full"><strong>Nombre:</strong> ${escapeHTML(client.name)}</p>
+      <p class="pq-full"><strong>Dirección:</strong> ${escapeHTML(client.address)}</p>
+      <p><strong>Celular:</strong> ${escapeHTML(client.phone)}</p>
+      <p><strong>Correo:</strong> ${escapeHTML(client.email)}</p>
+    </div>
+
+    <div class="pq-section-title">Materiales Cotizados</div>
+    <table class="pq-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="num">Cantidad</th>
+          <th>Unidad</th>
+          <th class="num">Precio Unitario</th>
+          <th class="num">Importe</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+
+    <table class="pq-totals">
+      <tr><td>Subtotal</td><td class="num">${fmt(subtotal)}</td></tr>
+      <tr><td>IVA (16%)</td><td class="num">${fmt(tax)}</td></tr>
+      <tr><td>Envío a obra</td><td class="num">Gratuito</td></tr>
+      <tr class="pq-grand"><td>Total Estimado</td><td class="num">${fmt(subtotal + tax)}</td></tr>
+    </table>
+
+    <div class="pq-notes">
+      Esta cotización es informativa y los precios están sujetos a cambio sin previo aviso.
+      Para confirmar disponibilidad y programar la entrega, comuníquese al 775 182 6461
+      o escriba a frojectconstruccion@gmail.com.
+    </div>
+  `;
+
+  return folio;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const pdfForm = document.getElementById('pdf-form');
+  const originalTitle = document.title;
+
+  pdfForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const client = {
+      name: document.getElementById('pdf-name').value.trim(),
+      address: document.getElementById('pdf-address').value.trim(),
+      phone: document.getElementById('pdf-phone').value.trim(),
+      email: document.getElementById('pdf-email').value.trim()
+    };
+
+    const folio = buildPrintQuote(client);
+    closePdfForm();
+
+    // Suggested PDF file name when saving
+    document.title = `Cotizacion ${folio} - ${client.name}`;
+    setTimeout(() => window.print(), 100);
+  });
+
+  window.addEventListener('afterprint', () => {
+    document.title = originalTitle;
+  });
+});
