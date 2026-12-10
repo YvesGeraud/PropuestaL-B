@@ -361,6 +361,93 @@ header.scrolled {
   border-color: var(--primary);
 }
 
+.go-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* Floating "go to quote" prompt */
+.quote-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 150%);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  border-radius: var(--radius-lg, 16px);
+  border: 1px solid var(--primary);
+  background: rgba(19, 25, 36, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  max-width: calc(100% - 2rem);
+}
+
+.quote-toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.quote-toast-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-main);
+}
+
+.quote-toast-text i {
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+.quote-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quote-toast-actions .btn {
+  padding: 0.6rem 1.2rem;
+  white-space: nowrap;
+}
+
+.quote-toast-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.quote-toast-close:hover {
+  color: var(--text-main);
+}
+
+@media (max-width: 600px) {
+  .quote-toast {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: calc(100% - 2rem);
+  }
+
+  .quote-toast-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

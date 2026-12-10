@@ -53,10 +53,6 @@
             Explorar Catálogo
             <i class="fas fa-arrow-right"></i>
           </a>
-          <a href="#cotizador" class="btn btn-secondary">
-            Ir al Cotizador
-            <i class="fas fa-calculator"></i>
-          </a>
         </div>
       </div>
       <!-- Stats Glass Card Panel -->
@@ -96,6 +92,10 @@
       <button class="filter-btn" data-filter="agregados">Agregados</button>
       <button class="filter-btn" data-filter="estructura">Estructura</button>
       <button class="filter-btn" data-filter="acabados">Acabados</button>
+      <a href="#cotizador" class="filter-btn go-quote-btn">
+        <i class="fas fa-calculator"></i>
+        Ir al Cotizador
+      </a>
     </div>
 
     <!-- Product Cards Grid Container -->
@@ -310,6 +310,21 @@
     <p style="font-size: 0.75rem; color: var(--text-muted);">Esta página es una propuesta de diseño e interactividad
       técnica preliminar para revisión.</p>
   </footer>
+
+  <!-- Floating "go to quote" prompt -->
+  <div class="quote-toast glass" id="quote-toast">
+    <div class="quote-toast-text">
+      <i class="fas fa-check-circle"></i>
+      <span><strong id="toast-count">0</strong> producto(s) en tu cotización. ¿Ya terminaste?</span>
+    </div>
+    <div class="quote-toast-actions">
+      <a href="#cotizador" class="btn btn-primary" onclick="hideQuoteToast()">
+        Pasar a cotizar
+        <i class="fas fa-arrow-right"></i>
+      </a>
+      <button class="quote-toast-close" onclick="hideQuoteToast()" title="Seguir agregando">&times;</button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

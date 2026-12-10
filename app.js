@@ -129,12 +129,33 @@ function addToCart(productId) {
   badge.classList.remove('pulse-animation');
   void badge.offsetWidth; // trigger reflow
   badge.classList.add('pulse-animation');
+
+  showQuoteToast();
 }
+
+// Floating "go to quote" prompt (reappears each time a product is added)
+function showQuoteToast() {
+  document.getElementById('quote-toast').classList.add('show');
+}
+
+function hideQuoteToast() {
+  document.getElementById('quote-toast').classList.remove('show');
+}
+
+// Hide the prompt automatically once the user reaches the quoter section
+document.addEventListener('DOMContentLoaded', () => {
+  const quoter = document.getElementById('cotizador');
+  new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) hideQuoteToast();
+  }, { threshold: 0.2 }).observe(quoter);
+});
 
 // Update Cart Count and Totals
 function updateCartUI() {
   const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
   document.getElementById('cart-count').textContent = totalItems;
+  document.getElementById('toast-count').textContent = totalItems;
+  if (totalItems === 0) document.getElementById('quote-toast').classList.remove('show');
 
   const quotePanel = document.getElementById('quote-items-panel');
   
